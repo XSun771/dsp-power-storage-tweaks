@@ -94,7 +94,7 @@ full accumulator HeatValue=10800000000 J; Energy Exchanger buffer=10800000000 J
 | `thunderstore/manifest.json` | name `PowerStorageTweaks`, version `1.0.0`, description 221 字符, dependency `xiaoye97-BepInEx-5.4.17` |
 | `thunderstore/icon.png` | 256×256 PNG, SHA-256 `D163641EE60FF173A80E0C961676D0651C46F51B0B6B4870F500DB0978971AA9` |
 | `promo/thumbnail.png` | 1280×720 宣传图, SHA-256 `42B88BCAB82AE07FEA3E37A05C9C32EF69D8741E65957DBDB97C0FCB4500F080` |
-| `packages/PowerStorageTweaks-1.0.0.zip` | 31,020 字节, SHA-256 `2EF317A44E42E9C45ED5CA510289EC93C46603362F5CE28B0F89FA45C121EC9B` |
+| `packages/PowerStorageTweaks-1.0.0.zip` | 30,991 字节, SHA-256 `CECA09965AA57533BE93554B1E62F568C8D6A5FD62224C176F5F4B3F55987007` |
 | `thunderstore/PUBLISHING.md` | 手动发布步骤（本次未上传） |
 
 zip 内容：`manifest.json`、`icon.png`、`README.md`、`CHANGELOG.md`、`LICENSE`、`ACKNOWLEDGEMENTS.md`、`BepInEx\plugins\PowerStorageTweaks\PowerStorageTweaks.dll`。zip 内 DLL 与 `bin\PowerStorageTweaks.dll` 哈希相同。
@@ -102,7 +102,7 @@ zip 内容：`manifest.json`、`icon.png`、`README.md`、`CHANGELOG.md`、`LICE
 - 最终 DLL：`bin\PowerStorageTweaks.dll`，26,624 字节，版本 1.0.0，SHA-256 `62AAABB85A05573A770456ABF18E01E7B17FD5F327ABF4352DBDC1D139CD8B10`。
 - Thunderstore 元数据、icon、README、CHANGELOG、压缩包、thumbnail 均未加入源码仓库；源码仓库只包含 README、LICENSE、ACKNOWLEDGEMENTS、CHANGELOG 和 docs 等源码/开发文档。
 - `website_url` 当前填 `https://github.com/XSun771/dsp-power-storage-tweaks`（参照前作仓库地址）；如实际仓库地址不同需更新。
-- LICENSE 使用 MIT，署名为先前作品一致的 `XSun771`；用户已确认阶段 4 按当前元数据交付。
+- LICENSE 使用用户 GitHub 仓库的初始 MIT 许可证（`Copyright (c) 2026 X.Sun`）；GitHub 初始提交只包含该 LICENSE，合并时以远端的 LICENSE 为准。
 
 ## 6. 验收 / 已确认与未覆盖项
 
