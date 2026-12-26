@@ -10,4 +10,17 @@
 
 ### Tests
 
-(no tests yet)
+#### 2026-12-26 — Git and research setup
+
+- Updated requirements to v0.2 (integer-only) and recorded user confirmation.
+- `git init -b main`; initial commit `bfdca82` (docs/requirements + plans + .gitignore).
+- Created branch `stage/1-technical-validation`.
+- Found existing DSP scaffold references: previous mods build with `dsp\tools\roslyn\tasks\net472\csc.exe` and .NET Framework 4.8 refs; BepInEx 5.4.23.3 installed.
+- Fully decompiled Assembly-CSharp to `dsp\reference\decompiled\game-api-full` for read-only analysis.
+- Found unit/default blocker and full-state/item behavior; see `docs/phase-1-interim-findings.md`.
+
+#### Runtime probe attempt
+
+- Built temporary `PowerStorageResearchProbe.dll` (outside repo) and placed in `BepInEx\plugins\PowerStorageResearchProbe`.
+- Direct `DSPGAME.exe` launch reached BepInEx plugin load (10 plugins, probe loaded) but exited at ~30s with `SteamAPI_Init() failed` because Steam was not running. No PROBE data.
+- Removed probe plugin folder; no game files/saves were changed. Need to retry via Steam after user resolves unit/default decision.

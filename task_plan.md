@@ -27,10 +27,11 @@ plus energy exchanger charge/discharge power. No in-game UI. Integer-only values
 ## Phase 1 — approved scope and checklist
 
 - [x] Update requirements to v0.2 integer-only and record user confirmation.
-- [ ] Initialize Git, ignore build artifacts, make an initial commit.
-- [ ] Inspect existing DSP mod scaffolds/build setup and the installed game assembly/reference.
-- [ ] Locate accumulator, accumulator(full), energy exchanger types and fields/methods; record vanilla values where possible.
+- [x] Initialize Git, ignore build artifacts, make an initial commit.
+- [x] Inspect existing DSP mod scaffolds/build setup and the installed game assembly/reference.
+- [x] Locate accumulator, accumulator(full), energy exchanger types and fields/methods; record vanilla values where possible.
 - [ ] Determine whether capacity changes can be applied safely, especially full→charging transitions.
+- **BLOCKED**: integer-only MW/GJ cannot represent the vanilla accumulator values (1.50 MW, 2.25 MW, 0.54 GJ). Need user choose a units/default strategy. See `docs/phase-1-interim-findings.md`.
 - [ ] Implement minimal BepInEx plugin: config path/sections/keys, integer validation, fallback to vanilla, BepInEx logging.
 - [ ] Build the plugin and run static/unit checks available without full gameplay.
 - [ ] Attempt a minimal in-game/log validation if safe and feasible; record exactly what was and was not validated.
@@ -50,7 +51,8 @@ plus energy exchanger charge/discharge power. No in-game UI. Integer-only values
 
 ## Errors / lessons
 
-(Record here as work proceeds.)
+- Runtime probe launch via `DSPGAME.exe` exited before main menu because Steam was not running (`SteamAPI_Init() failed`); no probe data collected. Probe DLL removed from game plugins. Retry through Steam after resolving the unit conflict.
+- Requirements conflict discovered during phase 1: integer-only MW/GJ has no legal numeric default matching vanilla accumulator values. Paused for user choice.
 
 ## Phase gate notes
 
