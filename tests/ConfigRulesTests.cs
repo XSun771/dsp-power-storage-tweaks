@@ -57,23 +57,23 @@ namespace PowerStorageTweaks.Tests
                 Check(defaults.AccumulatorMaxChargePower.IsValid, "default charge valid");
                 Check(defaults.AccumulatorMaxDischargePower.IsValid, "default discharge valid");
                 Check(defaults.AccumulatorMaxStoredEnergy.IsValid, "default stored energy valid");
-                Check(defaults.EnergyExchangerMaxPower.IsValid, "default exchanger power valid");
+                Check(defaults.EnergyExchangerBasePower.IsValid, "default exchanger base power valid");
                 Equal(defaults.AccumulatorMaxChargePower.InternalValue, 25000L, "1.5 MW -> J/tick");
                 Equal(defaults.AccumulatorMaxDischargePower.InternalValue, 37500L, "2.25 MW -> J/tick");
                 Equal(defaults.AccumulatorMaxStoredEnergy.InternalValue, 540000000L, "0.54 GJ -> J");
-                Equal(defaults.EnergyExchangerMaxPower.InternalValue, 900000L, "54 MW -> J/tick");
+                Equal(defaults.EnergyExchangerBasePower.InternalValue, 900000L, "54 MW -> J/tick");
                 Check(defaults.Errors != null, "errors enumerable exists");
 
                 Equal(ConfigRules.PowerMWToJoulesPerTick(0.01m), 166L, "0.01 MW floors to 166 J/tick");
                 Equal(ConfigRules.StoredEnergyGJToJoules(0.000000001m), 1L, "0.000000001 GJ = 1 J");
                 Equal(ConfigRules.PowerMWToJoulesPerTick(0.00006m), 1L, "minimum positive power = 1 J/tick");
-                Equal(ConfigRules.VanillaSettings().EnergyExchangerMaxPower.InternalValue, 900000L, "vanilla settings");
+                Equal(ConfigRules.VanillaSettings().EnergyExchangerBasePower.InternalValue, 900000L, "vanilla settings");
 
                 ResolvedSettings max = ConfigRules.Resolve("1000000", "1000000", "1000000", "1000000");
                 Check(max.AccumulatorMaxChargePower.IsValid, "max charge accepted");
                 Check(max.AccumulatorMaxStoredEnergy.IsValid, "max capacity accepted");
                 Equal(max.AccumulatorMaxChargePower.InternalValue, 16666666666L, "max charge conversion");
-                Equal(max.EnergyExchangerMaxPower.InternalValue, 16666666666L, "max exchanger conversion");
+                Equal(max.EnergyExchangerBasePower.InternalValue, 16666666666L, "max exchanger conversion");
                 Equal(max.AccumulatorMaxStoredEnergy.InternalValue, 1000000000000000L, "max capacity conversion");
 
                 // Valid decimal / integer / whitespace / exponent forms.
@@ -99,13 +99,15 @@ namespace PowerStorageTweaks.Tests
                 Check(!mixed.AccumulatorMaxChargePower.IsValid, "mixed: invalid charge flagged");
                 Check(mixed.AccumulatorMaxDischargePower.IsValid, "mixed: discharge still valid");
                 Check(mixed.AccumulatorMaxStoredEnergy.IsValid, "mixed: stored energy still valid");
-                Check(mixed.EnergyExchangerMaxPower.IsValid, "mixed: exchanger power still valid");
+                Check(mixed.EnergyExchangerBasePower.IsValid, "mixed: exchanger power still valid");
 
                 // Exchanger fallback stays per-field too.
                 ResolvedSettings badExchanger = ConfigRules.Resolve("1.5", "2.25", "0.54", "0");
-                Check(!badExchanger.EnergyExchangerMaxPower.IsValid, "exchanger invalid flagged");
-                Equal(badExchanger.EnergyExchangerMaxPower.EffectiveValue, 54m, "exchanger fallback 54");
+                Check(!badExchanger.EnergyExchangerBasePower.IsValid, "exchanger invalid flagged");
+                Equal(badExchanger.EnergyExchangerBasePower.EffectiveValue, 54m, "exchanger fallback 54");
                 Check(badExchanger.AccumulatorMaxChargePower.IsValid, "charge still valid when exchanger invalid");
+                Check(badExchanger.EnergyExchangerBasePower.Error.Contains("EnergyExchanger.BasePowerMW"), "exchanger error uses BasePowerMW key");
+                Equal(ConfigRules.FieldEnergyExchangerBasePower, "EnergyExchanger.BasePowerMW", "exchanger key name");
 
                 // Error messages contain the key and fallback text.
                 ResolvedField badField = ConfigRules.Resolve("0", "2.25", "0.54", "54").AccumulatorMaxChargePower;

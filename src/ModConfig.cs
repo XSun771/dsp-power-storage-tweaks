@@ -1,6 +1,5 @@
 using System;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 
 namespace PowerStorageTweaks
 {
@@ -18,9 +17,9 @@ namespace PowerStorageTweaks
         private readonly ConfigEntry<string> _accumulatorCharge;
         private readonly ConfigEntry<string> _accumulatorDischarge;
         private readonly ConfigEntry<string> _accumulatorStored;
-        private readonly ConfigEntry<string> _energyExchangerPower;
+        private readonly ConfigEntry<string> _energyExchangerBasePower;
 
-        public ModConfig(ConfigFile file, ManualLogSource log)
+        public ModConfig(ConfigFile file)
         {
             _file = file;
             _accumulatorCharge = file.Bind(
@@ -47,30 +46,20 @@ namespace PowerStorageTweaks
                     "蓄电器最大蓄电量，单位 GJ。有效范围 (0, 1000000]，允许小数；例如 0.54。修改后需重启游戏。\n"
                     + "Accumulator maximum stored energy in GJ; valid range (0, 1000000], decimals allowed; restart required."));
 
-            _energyExchangerPower = file.Bind(
+            _energyExchangerBasePower = file.Bind(
                 EnergyExchangerSection,
-                "MaxPowerMW",
+                "BasePowerMW",
                 "54",
                 new ConfigDescription(
-                    "能量枢纽充电和放电共用的最大功率，单位 MW。有效范围 (0, 1000000]，允许小数；例如 54。修改后需重启游戏。\n"
-                    + "Energy Exchanger shared charging/discharging maximum power in MW; valid range (0, 1000000], decimals allowed; restart required."));
+                    "能量枢纽充电和放电共用的基础交换功率，单位 MW。有效范围 (0, 1000000]，允许小数；默认 54。喷涂增产剂后的实际功率由游戏按基础值现场计算；修改后需重启游戏。\n"
+                    + "Energy Exchanger shared base exchange power in MW; valid range (0, 1000000], decimals allowed; default 54. Proliferator bonuses are still applied live by the game; restart required."));
 
             Settings = ConfigRules.Resolve(
                 _accumulatorCharge.Value,
                 _accumulatorDischarge.Value,
                 _accumulatorStored.Value,
-                _energyExchangerPower.Value);
+                _energyExchangerBasePower.Value);
 
-            if (log != null)
-            {
-                foreach (ResolvedField field in Settings.Fields)
-                {
-                    if (!field.IsValid)
-                    {
-                        log.LogWarning(field.Error);
-                    }
-                }
-            }
         }
 
         public ResolvedSettings Settings { get; }
@@ -83,6 +72,6 @@ namespace PowerStorageTweaks
         public string AccumulatorChargeRaw { get { return _accumulatorCharge.Value; } }
         public string AccumulatorDischargeRaw { get { return _accumulatorDischarge.Value; } }
         public string AccumulatorStoredRaw { get { return _accumulatorStored.Value; } }
-        public string EnergyExchangerPowerRaw { get { return _energyExchangerPower.Value; } }
+        public string EnergyExchangerBasePowerRaw { get { return _energyExchangerBasePower.Value; } }
     }
 }

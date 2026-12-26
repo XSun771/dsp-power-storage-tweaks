@@ -43,18 +43,18 @@ namespace PowerStorageTweaks
             ResolvedField accumulatorMaxChargePower,
             ResolvedField accumulatorMaxDischargePower,
             ResolvedField accumulatorMaxStoredEnergy,
-            ResolvedField energyExchangerMaxPower)
+            ResolvedField energyExchangerBasePower)
         {
             AccumulatorMaxChargePower = accumulatorMaxChargePower;
             AccumulatorMaxDischargePower = accumulatorMaxDischargePower;
             AccumulatorMaxStoredEnergy = accumulatorMaxStoredEnergy;
-            EnergyExchangerMaxPower = energyExchangerMaxPower;
+            EnergyExchangerBasePower = energyExchangerBasePower;
         }
 
         public ResolvedField AccumulatorMaxChargePower { get; }
         public ResolvedField AccumulatorMaxDischargePower { get; }
         public ResolvedField AccumulatorMaxStoredEnergy { get; }
-        public ResolvedField EnergyExchangerMaxPower { get; }
+        public ResolvedField EnergyExchangerBasePower { get; }
 
         public ResolvedField[] Fields
         {
@@ -65,7 +65,7 @@ namespace PowerStorageTweaks
                     AccumulatorMaxChargePower,
                     AccumulatorMaxDischargePower,
                     AccumulatorMaxStoredEnergy,
-                    EnergyExchangerMaxPower
+                    EnergyExchangerBasePower
                 };
             }
         }
@@ -96,12 +96,12 @@ namespace PowerStorageTweaks
         public const decimal VanillaAccumulatorMaxChargePowerMW = 1.5m;
         public const decimal VanillaAccumulatorMaxDischargePowerMW = 2.25m;
         public const decimal VanillaAccumulatorMaxStoredEnergyGJ = 0.54m;
-        public const decimal VanillaEnergyExchangerMaxPowerMW = 54m;
+        public const decimal VanillaEnergyExchangerBasePowerMW = 54m;
 
         public const string FieldAccumulatorMaxChargePower = "Accumulator.MaxChargePowerMW";
         public const string FieldAccumulatorMaxDischargePower = "Accumulator.MaxDischargePowerMW";
         public const string FieldAccumulatorMaxStoredEnergy = "Accumulator.MaxStoredEnergyGJ";
-        public const string FieldEnergyExchangerMaxPower = "EnergyExchanger.MaxPowerMW";
+        public const string FieldEnergyExchangerBasePower = "EnergyExchanger.BasePowerMW";
 
         public static string FormatDecimal(decimal value)
         {
@@ -112,13 +112,13 @@ namespace PowerStorageTweaks
             string accumulatorMaxChargePowerMW,
             string accumulatorMaxDischargePowerMW,
             string accumulatorMaxStoredEnergyGJ,
-            string energyExchangerMaxPowerMW)
+            string energyExchangerBasePowerMW)
         {
             return new ResolvedSettings(
                 ResolvePower(FieldAccumulatorMaxChargePower, accumulatorMaxChargePowerMW, VanillaAccumulatorMaxChargePowerMW),
                 ResolvePower(FieldAccumulatorMaxDischargePower, accumulatorMaxDischargePowerMW, VanillaAccumulatorMaxDischargePowerMW),
                 ResolveStoredEnergy(FieldAccumulatorMaxStoredEnergy, accumulatorMaxStoredEnergyGJ, VanillaAccumulatorMaxStoredEnergyGJ),
-                ResolvePower(FieldEnergyExchangerMaxPower, energyExchangerMaxPowerMW, VanillaEnergyExchangerMaxPowerMW));
+                ResolvePower(FieldEnergyExchangerBasePower, energyExchangerBasePowerMW, VanillaEnergyExchangerBasePowerMW));
         }
 
         public static ResolvedSettings VanillaSettings()
@@ -127,7 +127,7 @@ namespace PowerStorageTweaks
                 FormatDecimal(VanillaAccumulatorMaxChargePowerMW),
                 FormatDecimal(VanillaAccumulatorMaxDischargePowerMW),
                 FormatDecimal(VanillaAccumulatorMaxStoredEnergyGJ),
-                FormatDecimal(VanillaEnergyExchangerMaxPowerMW));
+                FormatDecimal(VanillaEnergyExchangerBasePowerMW));
         }
 
         /// <summary>

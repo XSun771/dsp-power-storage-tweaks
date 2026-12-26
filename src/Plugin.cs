@@ -25,7 +25,7 @@ namespace PowerStorageTweaks
                 Directory.CreateDirectory(Paths.ConfigPath);
                 string configPath = Path.Combine(Paths.ConfigPath, ModConfig.FileName);
                 ConfigFile file = new ConfigFile(configPath, true);
-                ModSettings = new ModConfig(file, Logger);
+                ModSettings = new ModConfig(file);
                 Settings = ModSettings.Settings;
 
                 try
@@ -67,8 +67,8 @@ namespace PowerStorageTweaks
                 + Settings.AccumulatorMaxDischargePower.InternalValue + " J/tick), stored="
                 + ConfigRules.FormatDecimal(Settings.AccumulatorMaxStoredEnergy.EffectiveValue) + " GJ ("
                 + Settings.AccumulatorMaxStoredEnergy.InternalValue + " J), "
-                + "EnergyExchanger MaxPower=" + ConfigRules.FormatDecimal(Settings.EnergyExchangerMaxPower.EffectiveValue)
-                + " MW (" + Settings.EnergyExchangerMaxPower.InternalValue + " J/tick)");
+                + "EnergyExchanger BasePower=" + ConfigRules.FormatDecimal(Settings.EnergyExchangerBasePower.EffectiveValue)
+                + " MW (" + Settings.EnergyExchangerBasePower.InternalValue + " J/tick)");
         }
     }
 }
