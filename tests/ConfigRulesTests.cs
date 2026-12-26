@@ -113,6 +113,38 @@ namespace PowerStorageTweaks.Tests
                 ResolvedField badField = ConfigRules.Resolve("0", "2.25", "0.54", "54").AccumulatorMaxChargePower;
                 Check(badField.Error != null && badField.Error.Contains("Accumulator.MaxChargePowerMW"), "error contains key");
                 Check(badField.Error.Contains("Using vanilla default"), "error mentions fallback");
+
+                // Phase 4: real user-style large values, including the settings used for
+                // the final in-game acceptance test (150 MW / 225 MW / 10.8 GJ / 540 MW).
+                ResolvedSettings large = ConfigRules.Resolve("150", "225", "10.8", "540");
+                Check(large.AccumulatorMaxChargePower.IsValid, "150 MW valid");
+                Check(large.AccumulatorMaxDischargePower.IsValid, "225 MW valid");
+                Check(large.AccumulatorMaxStoredEnergy.IsValid, "10.8 GJ valid");
+                Check(large.EnergyExchangerBasePower.IsValid, "540 MW exchanger base valid");
+                Equal(large.AccumulatorMaxChargePower.InternalValue, 2500000L, "150 MW -> J/tick");
+                Equal(large.AccumulatorMaxDischargePower.InternalValue, 3750000L, "225 MW -> J/tick");
+                Equal(large.AccumulatorMaxStoredEnergy.InternalValue, 10800000000L, "10.8 GJ -> J");
+                Equal(large.EnergyExchangerBasePower.InternalValue, 9000000L, "540 MW exchanger base -> J/tick");
+
+                // Exact smallest representable positive values are accepted.
+                ResolvedSettings minimumPower = ConfigRules.Resolve("0.00006", "2.25", "0.54", "54");
+                Check(minimumPower.AccumulatorMaxChargePower.IsValid, "0.00006 MW accepted");
+                Equal(minimumPower.AccumulatorMaxChargePower.InternalValue, 1L, "0.00006 MW -> 1 J/tick");
+                ResolvedSettings minimumStored = ConfigRules.Resolve("1.5", "2.25", "0.000000001", "54");
+                Check(minimumStored.AccumulatorMaxStoredEnergy.IsValid, "0.000000001 GJ accepted");
+                Equal(minimumStored.AccumulatorMaxStoredEnergy.InternalValue, 1L, "0.000000001 GJ -> 1 J");
+
+                // Just below the smallest representable value falls back.
+                InvalidPowerFallsBack("0.000059999");
+                InvalidStoredEnergyFallsBack("0.0000000009");
+
+                // All-invalid configuration falls back every field to vanilla.
+                ResolvedSettings allInvalid = ConfigRules.Resolve("0", "abc", "-1", "1000001");
+                Check(allInvalid.Fields[0].UsedVanillaFallback && allInvalid.Fields[1].UsedVanillaFallback
+                    && allInvalid.Fields[2].UsedVanillaFallback && allInvalid.Fields[3].UsedVanillaFallback,
+                    "all invalid fields use vanilla fallbacks");
+                Equal(allInvalid.AccumulatorMaxStoredEnergy.InternalValue, 540000000L, "all-invalid capacity falls back");
+                Equal(allInvalid.EnergyExchangerBasePower.InternalValue, 900000L, "all-invalid exchanger base falls back");
             }
             catch (Exception ex)
             {

@@ -4,6 +4,6 @@ namespace PowerStorageTweaks
     {
         public const string GUID = "top.valiantxavier.powerstoragetweaks";
         public const string NAME = "PowerStorageTweaks";
-        public const string VERSION = "0.3.0";
+        public const string VERSION = "1.0.0";
     }
 }
