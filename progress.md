@@ -67,3 +67,17 @@
 - Unit tests: 146 pass. Final build `bin\PowerStorageTweaks.dll`: 18,944 bytes, SHA-256 `FC6F8D699A6A3B84E95AC0B35F93DCE44E5D1B4C5BE19550281E4FF0630F7417`.
 - Runtime first-start test with plugin + Steam: game 0.10.35 loaded; regenerated config comments contain the conversion references for all power fields and the capacity field; effective settings defaults logged; no warning/error. Test plugin removed, Steam/game shut down; regenerated default config left in `BepInEx\config\PowerStorageTweaks.cfg`.
 - Stage 1 gate still pending explicit user approval; phase 2 not started.
+
+### 2026-12-26 — phase 2: accumulator implementation
+
+- User approved phase 1 and authorized phase 2. Fast-forwarded `main` to `deb9d53` and created branch `stage/2-accumulator`.
+- Added `src/AccumulatorRuntime.cs` (global prefab definitions, new component/import hooks, clamp, logging) and `src/AccumulatorPatches.cs` (Harmony postfixes for `PowerSystem.NewAccumulatorComponent`, `NewExchangerComponent`, `Import`).
+- `Plugin.Awake` installs Harmony patches; `Update` calls EnsureDefinitions until LDB prefabs are ready; `OnDestroy` unpatches. Build refs include `0Harmony.dll`; version 0.2.0. Phase 2 does not modify `energyPerTick`.
+- Build: 26,624 bytes, SHA-256 `53CDD1433E67AE60629E4A5D148CA5A13B667797E771FC322BCD634ADC80A20F`; 146 parser assertions pass.
+- Synthetic main-menu test (after VFPreload.done) with config 10/20/0.25 GJ:
+  - prefab definitions: both accumulator prefabs input 166666, output 333333, max 250000000; full HeatValue 250000000; exchanger maxExcEnergy 250000000.
+  - new empty accumulator: charge/discharge/max correct; new full accumulator (new + later curEnergy=HeatValue) cur=250000000=max; new exchanger maxPoolEnergy=250000000, curr=0, energyPerTick=900000. Markers: PSTDRIVER SYNTHETIC DONE.
+- Real-save import test (copy of `_lastexit_.dsv`, config 10/20/0.25 GJ): 6 PowerSystem import postfix logs: accumulators 291, 376, 25, 25, 275, 0 = 992; all 992 clamped to 250,000,000 J; Energy Exchangers 0, 0, 0, 1, 16, 1 = 18; all 18 currPoolEnergy clamped to 250,000,000 J; sample `energyPerTick=900000` unchanged.
+- Full load did NOT complete: after imports the game hit `DysonSphereSegmentRenderer.Init` NullReferenceException; no PowerStorageTweaks error. Subsequent attempts to load with the actual Continue handler after VFPreload wait ended before invocation. So gameplay/tick-level tests remain unverified.
+- Test cleanup: restored full `Save` directory from identical backup (17 files hash-match); removed `PST-stage2-test.*`; restored default config 1.5/2.25/0.54/54; removed PowerStorageTweaks and test driver from game plugins; Steam/game off.
+- Wrote `docs/phase-2-report.md`. Awaiting user confirmation; phase 3 not started.

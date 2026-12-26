@@ -59,3 +59,11 @@ Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
 - Actual Steam launch with final plugin generated `BepInEx\config\PowerStorageTweaks.cfg`; default log read all four effective settings. Invalid-field runtime test: abc invalid -> warning + fallback 2.25 MW/37,500 J/tick while 2.5 valid decimal and 1e2 valid numeric took effect. Default smoke test with 9 existing mods had zero warning/error lines.
 - Rounding implementation: power J/tick = floor(MW*1,000,000/60); stored J = floor(GJ*1,000,000,000). Tiny positive values mapping below 1 J/tick (0.00006 MW = 60 W) or 1 J are treated as invalid/fallback; user confirmed (v0.5) and requires the `1 J/tick = 0.00006 MW` reference as a generated config comment. Added bilingual comment references to all power descriptions (and analogous `1 J = 0.000000001 GJ` for capacity).
 - Phase 1 report: `docs/phase-1-technical-report.md`.
+
+## 2026-12-26 — phase 2 implementation findings
+
+- Applied config through Harmony postfixes on `PowerSystem.NewAccumulatorComponent`, `NewExchangerComponent`, and `Import`; also update global prefab/item definitions after LDB prefabs load (`AccumulatorRuntime.EnsureDefinitions`).
+- Updating prefabDesc fields for 2206/2207 and full item HeatValue, and every power-exchanger prefab maxExcEnergy, is needed for new/imported instances and reflected component fields. `Plugin.Update` applies definitions once prefabs are non-null.
+- Synthetic New test confirmed Harmony postfix runs for new components with config 10/20/0.25: accumulator charge=166666/discharge=333333/max=250000000/cur=0; full-item path after curEnergy=HeatValue has cur=max=250000000; exchanger maxPoolEnergy=250000000, curr=0, energyPerTick=900000 unchanged; emptyId=2206/fullId=2207.
+- Real-save import test confirmed 6 PowerSystem imports with 992 accumulators and 18 energy exchangers; all 992 accumulator curEnergy and all 18 exchanger currPoolEnergy were clamped to 250M (config 0.25 GJ). Logged sample fields match configured values and energyPerTick stayed 900000.
+- Automated full save load after import hit a NullReferenceException at `DysonSphereSegmentRenderer.Init` (game renderer), not from PowerStorageTweaks. Full gameplay/tick-level tests remain unverified; see `docs/phase-2-report.md`.
