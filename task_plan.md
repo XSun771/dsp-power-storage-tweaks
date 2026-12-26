@@ -36,7 +36,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 - [x] Build the plugin and run static/unit checks. **146 parser/conversion assertions pass.**
 - [x] Run minimal in-game/log validation via Steam: config generation, decimal valid fields, invalid-field fallback warning, runtime prefab values, coexistence to main menu.
 - [x] Write `docs/phase-1-technical-report.md` (findings, runtime evidence, unknowns, risks, recommended phase 2/3 approach).
-- [ ] Commit/tag phase 1, write phase summary, stop for user confirmation.
+- [x] Commit/tag phase 1 candidate, write phase summary, stop for user confirmation.
 
 ## Key choices already fixed
 
