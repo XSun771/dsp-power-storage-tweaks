@@ -48,3 +48,14 @@ Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
 - Conflict: a single `MaxPowerMW` that both sets the base and is an actual hard cap cannot preserve unmodified vanilla 54→108 behavior. Options: A base semantics (recommended; default 54; actual can be 2× with Mk.III), B two keys base + actual cap (defaults 54/108), C cap only at 108 with base fixed 54 (cannot raise base). Awaiting user choice.
 - New capacity coupling: `PrefabDesc` sets `maxExcEnergy = LDB.items.Select(fullId).HeatValue` (full accumulator item), and exchanger components get `maxPoolEnergy = desc.maxExcEnergy`. If accumulator capacity/full HeatValue changes, exchanger buffer must follow automatically or one cycle creates/destroys energy. Awaiting user confirmation.
 - User interrupted a Steam runtime-probe attempt; temporary plugin folders were removed from the game, no config generated, no game/Steam process running. Runtime values still not verified locally.
+
+## 2026-12-26 — v0.4 decisions and runtime-confirmed values
+
+- User chose Energy Exchanger Option A (base semantics): key `BasePowerMW`, default 54, set base `energyPerTick`; live proliferator boost remains. User also accepted automatic Energy Exchanger buffer coupling to accumulator capacity. Requirements v0.4.
+- Runtime probe (game 0.10.35, BepInEx 5.4.23.3) confirmed:
+  - Item 2206 蓄电器: HeatValue 0, input 25,000 J/tick, output 37,500 J/tick, maxAcuEnergy 540,000,000 J.
+  - Item 2207 蓄电器（满）: HeatValue 540,000,000 J, same accumulator prefab values.
+  - Item 2209 能量枢纽: exchangeEnergyPerTick 900,000 (54 MW), maxExcEnergy 540,000,000 J (same as full item HeatValue).
+- Actual Steam launch with final plugin generated `BepInEx\config\PowerStorageTweaks.cfg`; default log read all four effective settings. Invalid-field runtime test: abc invalid -> warning + fallback 2.25 MW/37,500 J/tick while 2.5 valid decimal and 1e2 valid numeric took effect. Default smoke test with 9 existing mods had zero warning/error lines.
+- Rounding implementation: power J/tick = floor(MW*1,000,000/60); stored J = floor(GJ*1,000,000,000). Tiny positive values mapping below 1 J/tick (0.00006 MW = 60 W) or 1 J are treated as invalid/fallback; pending user confirmation.
+- Phase 1 report: `docs/phase-1-technical-report.md`.

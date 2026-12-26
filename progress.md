@@ -45,3 +45,17 @@
 - Standalone accumulator has no live proliferator multiplier; Energy Exchanger has a live multiplier from accumulator item inc level applied to its own `energyPerTick`.
 - Hard-cap semantics now conflict with default vanilla behavior; awaiting user choice of base vs hard-cap options.
 - New: `maxPoolEnergy`/`maxExcEnergy` equals full accumulator item HeatValue; capacity change must link exchanger buffer. Awaiting confirmation.
+
+### 2026-12-26 — v0.4 decisions and phase 1 runtime verification
+
+- User confirmed Energy Exchanger Option A (base-value semantics), renamed key to `BasePowerMW` default 54, and accepted automatic Energy Exchanger buffer coupling to accumulator capacity. Requirements updated to v0.4.
+- Renamed code constants/property/log from `MaxPowerMW` to `BasePowerMW`; final unit tests **146 pass, 0 failed**; final build `bin\PowerStorageTweaks.dll` 16,896 bytes, SHA-256 `0965635969ED6B1B3AC376D60F6A7B18820882E74CBD186EA1E215D0567D0883`.
+- Steam runtime prefab probe (game 0.10.35, BepInEx 5.4.23.3) after waiting for `prefabDesc` to load:
+  - id 2206 蓄电器: heat 0; inputJ=25000; outputJ=37500; maxAcuJ=540000000.
+  - id 2207 蓄电器（满）: heat=540000000; inputJ=25000; outputJ=37500; maxAcuJ=540000000.
+  - id 2209 能量枢纽: isExchanger=true; exchangeJ=900000; maxExcJ=540000000.
+- First-start runtime test generated `BepInEx\config\PowerStorageTweaks.cfg` with four keys; default log matched the defaults.
+- Invalid-config runtime test: `MaxChargePowerMW=2.5`, `MaxDischargePowerMW=abc`, `BasePowerMW=1e2`; logged one warning for abc and effective charge=2.5 MW (41666 J/tick), discharge=2.25 MW fallback, base=100 MW (1666666 J/tick). Game started normally. Final binary re-test shows warning once.
+- Final smoke test: game + 9 existing mods (10 plugins incl. PowerStorageTweaks) loaded to main menu with zero warning/error lines; no changes to other mods. Test plugin folders removed afterwards; Steam and game shut down. Default generated config remains in game config folder. Save files not edited.
+- Final report written: `docs/phase-1-technical-report.md`.
+- Outstanding: user confirmation of phase 1 and of the tiny-value precision boundary (values mapping below 1 J/tick or 1 J are treated as invalid/fallback). Phase 2 not started.
