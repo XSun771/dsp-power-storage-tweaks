@@ -72,3 +72,10 @@ Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
 
 - User live config had 150 MW / 225 MW / 54 GJ; live log had no PowerStorageTweaks lines and `BepInEx\plugins\PowerStorageTweaks` was absent. Changing the cfg without the DLL installed cannot change behavior.
 - Installed the 0.2.0 candidate DLL, closed the game normally and restarted; log now shows module load, effective settings (150 MW = 2,500,000 J/tick; 225 MW = 3,750,000 J/tick; 54 GJ = 54,000,000,000 J) and definitions applied (HeatValue/buffer = 54,000,000,000 J). Game left running at main menu for the user to load the save and retest.
+
+## 2026-12-26 — phase 3 Energy Exchanger base power
+
+- User confirmed phase 2 in actual game after installing the 0.2.0 DLL (it was absent during the prior no-effect test). Phase 2 approved; phase 3 started.
+- Phase 3 sets every `PowerExchangerComponent.energyPerTick` and prefab `exchangeEnergyPerTick` from `BasePowerMW`; retains live `CalculateActualEnergyPerTick` (proliferator acceleration) with no hard cap.
+- Synthetic main-menu test at BasePowerMW=100: baseJ=1,666,666, no-proliferator both directions 1,666,666, Mk.III inc=4 both directions 3,333,332; stale values imported into same method become new base; maxPool follows capacity 5.4 GJ (5.4e9 J). See docs/phase-3-report.md.
+- User config `150/225/5.4/54` restored after tests; plugin 0.3.0 installed; game/Steam closed; no save touched by phase3 test.

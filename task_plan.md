@@ -20,8 +20,8 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 | --- | --- | --- |
 | Requirements | Requirements Q&A + written spec + user confirmation | v0.5 confirmed (2026-12-26) |
 | Phase 1 | Technical validation + config skeleton | complete — user approved 2026-12-26; merged to main |
-| Phase 2 | Accumulator charge/discharge/capacity implementation | implementation candidate complete; awaiting user confirmation |
-| Phase 3 | Energy Exchanger charge/discharge implementation | pending |
+| Phase 2 | Accumulator charge/discharge/capacity implementation | complete — user confirmed in-game retest 2026-12-26; merged to main (`4e65220`) |
+| Phase 3 | Energy Exchanger base-power implementation | implementation candidate complete; awaiting user confirmation |
 | Phase 4 | Hardening, compatibility, docs, release prep | pending |
 
 ## Phase 1 — approved scope and checklist
@@ -60,9 +60,21 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 - [x] Build version 0.2.0; 146 parser/conversion assertions pass; no compile warnings.
 - [x] Synthetic main-menu New tests at VFPreload complete: new accumulator/full/exchanger component fields and definitions correct.
 - [x] Real-save Import test (copied save, config 10/20/0.25): 6 PowerSystem imports, 992 accumulators and 18 energy exchangers all applied/clamped; `energyPerTick` unchanged; evidence in `docs/phase-2-report.md`.
-- [ ] Full successful save load and gameplay tick-level verification (charge/discharge over time, raising capacity without fill, full-state transition, pickup/re-place, save/load round-trip). Automated load hit a game-side `DysonSphereSegmentRenderer.Init` NullReferenceException after import; test not completed. Must be disclosed to the user before phase 2 acceptance.
+- [ ] Full automated save-load/tick-level verification list (charge/discharge over time, raising capacity without fill, full-state transition, pickup/re-place, save/load round-trip). Automated load hit a game-side `DysonSphereSegmentRenderer.Init` NullReferenceException after import; however, the user installed the plugin, loaded an old save and confirmed in-game that the modification now works (2026-12-26). The remaining deep tests stay in the phase 4 hardening list.
 - [x] Write `docs/phase-2-report.md`; validate no gameplay-source changes beyond accumulator/buffer scope.
 - [x] Restore original saves and default config; remove test plugins; shut down game/Steam.
+
+## Phase 3 — implementation checklist (candidate)
+
+- [x] User confirmed phase 2 passed and authorized phase 3; merged stage 2 to main (`4e65220`); created branch `stage/3-energy-exchanger`.
+- [x] Extend `EnsureDefinitions` to set every power-exchanger prefab `exchangeEnergyPerTick = floor(BasePowerMW × 1,000,000 / 60)` while retaining `maxExcEnergy = capacityJ`.
+- [x] Extend `ApplyExchanger` (used by `NewExchangerComponent` and `Import` postfixes) to set `component.energyPerTick = BasePowerJ`; do not touch `CalculateActualEnergyPerTick` or cap the live proliferator boost.
+- [x] Version 0.3.0 built; 146 parser assertions pass.
+- [x] Synthetic main-menu test with temporary `BasePowerMW=100`: prefab and new component baseJ=1,666,666; no-proliferator actual = 1,666,666 both directions; Mk.III (`inc=4`) actual = 3,333,332 both directions (not hard-capped); simulated stale import application → baseJ=1,666,666, buffer=5,400,000,000.
+- [x] Restore user config (150 / 225 / 5.4 / 54) and remove test driver; leave 0.3.0 plugin installed; no save loaded/modified by phase 3 synthetic test.
+- [x] Write `docs/phase-3-report.md`.
+- [ ] Real-save/load full-game confirmation of BasePowerMW (phase 3 synthetic test only; user to confirm; phase 4 can cover regression).
+- [ ] Commit/tag phase 3 candidate and wait for user confirmation.
 
 ## Errors / lessons
 
@@ -74,6 +86,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 
 ## Phase gate notes
 
-- Phase 2 implementation candidate complete; **do not start phase 3 before user confirmation**.
-- Phase 2 has partial runtime validation only: real-save import was observed, but full save load/gameplay was not completed (game renderer NRE during automated load). Tell the user clearly.
+- Phase 2 complete after user in-game confirmation; phase 3 implementation candidate complete.
+- **Do not start phase 4 before user confirms phase 3.**
+- Phase 3 validation is synthetic main-menu + simulated import application; full save-load/gameplay confirmation is still pending. Tell the user clearly.
 - If full→charging state transition cannot be done safely during implementation, pause and report options instead of forcing a workaround.

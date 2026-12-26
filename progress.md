@@ -90,3 +90,17 @@
 - Fresh log verifies: Loading [PowerStorageTweaks 0.2.0], effective charge=150 MW (2,500,000 J/tick), discharge=225 MW (3,750,000 J/tick), stored=54 GJ (54,000,000,000 J), BasePower=54 MW; accumulator runtime patches applied; definitions applied with full accumulator HeatValue=54,000,000,000 J and Energy Exchanger buffer=54,000,000,000 J. No plugin warning/error.
 - Left the game running at the main menu with the plugin installed for the user to Continue/load the old save and retest. Config values left untouched.
 - Note for retest: 54 GJ = 100 × original 0.54 GJ; old accumulators keep current energy (33.8 MJ / 161 MJ screenshots), so the water wave relative to 54 GJ will look near empty (about 0.06% / 0.30%) — expected until charged.
+
+### 2026-12-26 — phase 2 approved; phase 3 Energy Exchanger base power
+
+- User confirmed: after installing the DLL and reloading, phase 2 modification worked; phase 2 approved and phase 3 authorized. Fast-forwarded `main` to `4e65220`; created branch `stage/3-energy-exchanger`.
+- Extended `AccumulatorRuntime.EnsureDefinitions` to set power-exchanger prefab `exchangeEnergyPerTick = floor(BasePowerMW × 1,000,000 / 60)` while preserving `maxExcEnergy = capacityJ`.
+- Extended `ApplyExchanger` (called from `PowerSystem.NewExchangerComponent` and `PowerSystem.Import` postfixes) to set `energyPerTick = BasePowerJ`; no clamping of `CalculateActualEnergyPerTick`, so proliferator boost stays live. Version 0.3.0.
+- Build: 26,624 bytes, SHA-256 `A400E9ED439662B2650D6E21D0D230177AA229FED47A6D0AFC79E201FF1383B8`; 146 parser assertions pass.
+- Phase 3 synthetic main-menu test (VFPreload.done) with temporary config `MaxChargePowerMW=150`, `MaxDischargePowerMW=225`, `MaxStoredEnergyGJ=5.4`, `BasePowerMW=100` (only BasePower changed from user's live 54):
+  - definitions: `excPrefabBaseJ=1666666`, `excMaxJ=5400000000`, accumulator prefab 2,500,000 / 3,750,000 / 5.4e9; fullHeat 5.4e9.
+  - new exchanger: baseJ=1,666,666; maxPoolJ=5.4e9; currPool=0; emptyId=2206/fullId=2207.
+  - actual no-proliferator charge/output both 1,666,666; Mk.III inc=4 charge/output both 3,333,332 (≈199.99992 MW, live ×2, not capped).
+  - simulated stale import values (900000/540000000) then `OnPowerSystemImported`: baseJ=1,666,666, maxPoolJ=5.4e9, currPool=0.
+  - PSTDRIVER3 TESTS DONE. Plugin 0.3.0 installed; driver removed; user config restored exactly (150/225/5.4/54); Steam/game closed; no save loaded/modified in phase 3 synthetic test.
+- Wrote `docs/phase-3-report.md`; awaiting user confirmation of phase 3; phase 4 not started.
