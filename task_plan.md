@@ -22,7 +22,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 | Phase 1 | Technical validation + config skeleton | complete — user approved 2026-12-26; merged to main |
 | Phase 2 | Accumulator charge/discharge/capacity implementation | complete — user confirmed in-game retest 2026-12-26; merged to main (`4e65220`) |
 | Phase 3 | Energy Exchanger base-power implementation | complete — user confirmed 2026-12-26; merged to main (`c9bf936`) |
-| Phase 4 | Hardening, compatibility, docs, release prep | release candidate complete; awaiting final user confirmation |
+| Phase 4 | Hardening, compatibility, docs, release prep | complete — user confirmed 2026-12-26; v1.0.0 release |
 
 ## Phase 1 — approved scope and checklist
 
@@ -89,7 +89,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 - [x] Wrote `docs/phase-4-report.md` with acceptance notes and known residual verification gaps.
 - [x] Created release assets outside repo: `dsp-release-assets/power-storage-tweaks/thunderstore/*`, `promo/thumbnail.png`, `packages/PowerStorageTweaks-1.0.0.zip`; built and verified package/hash.
 - [x] Copied repo README/CHANGELOG to release assets and updated release-assets root README.
-- [ ] Final user confirmation; then merge stage 4 to main and create final v1.0.0 tag. No release upload performed.
+- [x] User confirmed phase 4 (2026-12-26); stage 4 merged to `main` and final `v1.0.0` tag created. Local release artifacts complete. Thunderstore upload not performed (no account authorization/token in the environment).
 
 ## Errors / lessons
 
@@ -101,7 +101,6 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 
 ## Phase gate notes
 
-- Phases 1–3 are complete after user confirmation. Phase 4 release candidate is complete and awaits final user confirmation.
-- Phase 4 has not been merged to `main` and `v1.0.0` is not a final tag yet; `phase-4-candidate` is the candidate tag.
-- Final confirmation is required before marking v1.0.0 final or publishing; release assets are prepared but not uploaded.
+- All four phases are complete after user confirmation. `main` contains the final v1.0.0 release; final tag `v1.0.0` created.
+- Release assets are prepared. Thunderstore upload has not been performed because no authenticated upload method/token was available; uploading the prepared zip is the only remaining external delivery step.
 - If full→charging state transition cannot be done safely during implementation, pause and report options instead of forcing a workaround.

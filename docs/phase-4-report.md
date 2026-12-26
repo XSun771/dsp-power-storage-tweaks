@@ -3,8 +3,8 @@
 - 日期：2026-12-26
 - 需求基线：`docs/requirements.md` v0.5
 - 分支：`stage/4-release`
-- 版本：`1.0.0`（发布候选）
-- 状态：**阶段 4 发布候选完成，等待用户最终确认；尚未合并 main，未打 v1.0.0 最终标签，未上传发布**
+- 版本：`1.0.0`（正式发布版）
+- 状态：**阶段 4 已获用户最终确认（2026-12-26）；已合并 main 并创建最终 `v1.0.0` 标签。Thunderstore 实际上传尚未执行（环境无可用账号授权/令牌）。**
 - 用户已确认阶段 1、2、3 通过；阶段 3 的确认发生于 2026-12-26。
 
 ## 1. 阶段 4 完成内容
@@ -14,7 +14,7 @@
 - 最终构建并完成 1.0.0 主菜单 smoke test。
 - 补充完整用户文档：[README.md](../README.md)。
 - 新增 [LICENSE](../LICENSE)（MIT）、[ACKNOWLEDGEMENTS.md](../ACKNOWLEDGEMENTS.md)、[CHANGELOG.md](../CHANGELOG.md)。
-- 在源码仓库之外生成 Thunderstore 发布资产、icon、thumbnail 和 zip 候选包。
+- 在源码仓库之外生成 Thunderstore 发布资产、icon、thumbnail 和 zip 发布包。
 - 整理并记录实机确认证据、未覆盖的交互项、发布步骤。
 
 阶段 4 未发现需要修改运行逻辑的缺陷；1.0.0 与 0.3.0 的目标框架/代码行为相同，差异是版本常量、扩充的测试和文档/发布资产。
@@ -94,15 +94,15 @@ full accumulator HeatValue=10800000000 J; Energy Exchanger buffer=10800000000 J
 | `thunderstore/manifest.json` | name `PowerStorageTweaks`, version `1.0.0`, description 221 字符, dependency `xiaoye97-BepInEx-5.4.17` |
 | `thunderstore/icon.png` | 256×256 PNG, SHA-256 `D163641EE60FF173A80E0C961676D0651C46F51B0B6B4870F500DB0978971AA9` |
 | `promo/thumbnail.png` | 1280×720 宣传图, SHA-256 `42B88BCAB82AE07FEA3E37A05C9C32EF69D8741E65957DBDB97C0FCB4500F080` |
-| `packages/PowerStorageTweaks-1.0.0.zip` | 31,023 字节, SHA-256 `2959B8AD873BE03C3217CE5B3CBFDBCE2A13CDA67A2DDC55F7A4D42EFB0149D2` |
+| `packages/PowerStorageTweaks-1.0.0.zip` | 31,020 字节, SHA-256 `2EF317A44E42E9C45ED5CA510289EC93C46603362F5CE28B0F89FA45C121EC9B` |
 | `thunderstore/PUBLISHING.md` | 手动发布步骤（本次未上传） |
 
 zip 内容：`manifest.json`、`icon.png`、`README.md`、`CHANGELOG.md`、`LICENSE`、`ACKNOWLEDGEMENTS.md`、`BepInEx\plugins\PowerStorageTweaks\PowerStorageTweaks.dll`。zip 内 DLL 与 `bin\PowerStorageTweaks.dll` 哈希相同。
 
 - 最终 DLL：`bin\PowerStorageTweaks.dll`，26,624 字节，版本 1.0.0，SHA-256 `62AAABB85A05573A770456ABF18E01E7B17FD5F327ABF4352DBDC1D139CD8B10`。
 - Thunderstore 元数据、icon、README、CHANGELOG、压缩包、thumbnail 均未加入源码仓库；源码仓库只包含 README、LICENSE、ACKNOWLEDGEMENTS、CHANGELOG 和 docs 等源码/开发文档。
-- `website_url` 当前填 `https://github.com/XSun771/dsp-power-storage-tweaks`（参照前作仓库地址）；发布前如实际仓库地址不同需更新。
-- LICENSE 使用 MIT，署名为先前作品一致的 `XSun771`；这是发布候选的默认选择，最终发布前请确认。
+- `website_url` 当前填 `https://github.com/XSun771/dsp-power-storage-tweaks`（参照前作仓库地址）；如实际仓库地址不同需更新。
+- LICENSE 使用 MIT，署名为先前作品一致的 `XSun771`；用户已确认阶段 4 按当前元数据交付。
 
 ## 6. 验收 / 已确认与未覆盖项
 
@@ -113,7 +113,7 @@ zip 内容：`manifest.json`、`icon.png`、`README.md`、`CHANGELOG.md`、`LICE
 - 阶段 3：用户在实际游戏中验证并确认通过；成功会话日志见第 3.1 节。
 - 最终 1.0.0 读取用户当前配置并应用定义的 smoke test。
 
-仍未被自动化逐一覆盖的边界（建议记录为已知限制；不影响本次发布候选功能范围）：
+仍未被自动化逐一覆盖的边界（建议记录为已知限制；不影响本次发布版功能范围）：
 
 - 满态建筑实际拆除/拾取/重新放置后的逐项交互；物品形态的完整往返。
 - 极大容量长时间充满/放空的连续运行；所有运行模式下的长期表现。
@@ -125,8 +125,7 @@ zip 内容：`manifest.json`、`icon.png`、`README.md`、`CHANGELOG.md`、`LICE
 
 ## 7. Git 与最终确认
 
-- 阶段 3 已确认；`main` 更新至 `c9bf936`。
-- 阶段 4 分支：`stage/4-release`。
-- 候选 commit 和 `v1.0.0` 最终标签待用户确认后完成/合并；当前候选标签见阶段总结。
-- 发布上传未执行；最终发布须用户确认。
+- 阶段 3 已确认；阶段 4 已获用户最终确认（“通过阶段4，发布吧。”）。
+- 阶段 4 已合并到 `main`，并创建最终标签 `v1.0.0`；具体提交哈希见最终交付摘要。
+- 发布 zip 已生成于源码仓库外；Thunderstore 上传未执行——当前环境没有可用 Thunderstore 账号授权/令牌或上传 CLI。zip 可直接作为上传文件；包页在最终确认时仍为未创建状态（HTTP 404）。
 - 最终版本说明见 [CHANGELOG.md](../CHANGELOG.md) 和 [README.md](../README.md)。

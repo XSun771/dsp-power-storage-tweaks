@@ -123,7 +123,7 @@ BasePowerMW = 54
 ```
 
 - `build.ps1` 输出 `bin\PowerStorageTweaks.dll`。
-- `tests\run-tests.ps1` 运行配置解析/换算/边界/回退测试：**172 项断言全部通过**（1.0.0 发布候选）。
+- `tests\run-tests.ps1` 运行配置解析/换算/边界/回退测试：**172 项断言全部通过**（1.0.0 发布版）。
 - `bin/`、`tests/bin/` 为忽略的构建产物，不提交到源码仓库。
 
 ## 文档与许可
