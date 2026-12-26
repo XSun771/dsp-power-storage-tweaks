@@ -81,3 +81,12 @@
 - Full load did NOT complete: after imports the game hit `DysonSphereSegmentRenderer.Init` NullReferenceException; no PowerStorageTweaks error. Subsequent attempts to load with the actual Continue handler after VFPreload wait ended before invocation. So gameplay/tick-level tests remain unverified.
 - Test cleanup: restored full `Save` directory from identical backup (17 files hash-match); removed `PST-stage2-test.*`; restored default config 1.5/2.25/0.54/54; removed PowerStorageTweaks and test driver from game plugins; Steam/game off.
 - Wrote `docs/phase-2-report.md`. Awaiting user confirmation; phase 3 not started.
+
+### 2026-12-26 — user retest reported no effect (root cause: plugin not installed)
+
+- User set `MaxChargePowerMW = 150`, `MaxDischargePowerMW = 225`, `MaxStoredEnergyGJ = 54`, loaded an old save and placed a new empty accumulator; panel still showed 1.5 MW and old-style capacity wave.
+- Root cause: `BepInEx\plugins\PowerStorageTweaks` did not exist, and the live BepInEx log had no PowerStorageTweaks lines. The stage 2 build was removed during earlier test cleanup and was not installed back into the game; editing the cfg alone does nothing.
+- Fix: copied `bin\PowerStorageTweaks.dll` (0.2.0, SHA-256 53CDD143...) to `BepInEx\plugins\PowerStorageTweaks\PowerStorageTweaks.dll`, gracefully closed the game (normal window close; it auto-saved to last exit), restarted it.
+- Fresh log verifies: Loading [PowerStorageTweaks 0.2.0], effective charge=150 MW (2,500,000 J/tick), discharge=225 MW (3,750,000 J/tick), stored=54 GJ (54,000,000,000 J), BasePower=54 MW; accumulator runtime patches applied; definitions applied with full accumulator HeatValue=54,000,000,000 J and Energy Exchanger buffer=54,000,000,000 J. No plugin warning/error.
+- Left the game running at the main menu with the plugin installed for the user to Continue/load the old save and retest. Config values left untouched.
+- Note for retest: 54 GJ = 100 × original 0.54 GJ; old accumulators keep current energy (33.8 MJ / 161 MJ screenshots), so the water wave relative to 54 GJ will look near empty (about 0.06% / 0.30%) — expected until charged.

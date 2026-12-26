@@ -154,6 +154,13 @@ sample exchanger id=1 ... maxPoolEnergy=250000000 J, currPoolEnergy=250000000 J,
 - 恢复默认配置：`1.5 / 2.25 / 0.54 / 54`（含配置注释）。
 - 已从游戏插件目录移除 `PowerStorageTweaks` 和测试驱动插件；Steam 与游戏进程已关闭。
 
+### 4.5 用户复测反馈与安装修复（2026-12-26）
+
+- 用户把配置改为 `150 / 225 / 54`（MW/MW/GJ），在旧存档里放下新空蓄电器后，面板仍显示 1.50 MW。
+- 检查发现：当时 `BepInEx\plugins\PowerStorageTweaks` 不存在，BepInEx 日志也没有任何 PowerStorageTweaks 行；仅修改 cfg 不会生效。原因是阶段 2 测试清理时移除了 DLL，之后没有装回游戏。
+- 已将 `bin\PowerStorageTweaks.dll`（0.2.0）安装到 `BepInEx\plugins\PowerStorageTweaks\PowerStorageTweaks.dll`，正常关闭并重开游戏。新日志确认：加载 0.2.0；effective settings 为 `charge=150 MW (2,500,000 J/tick), discharge=225 MW (3,750,000 J/tick), stored=54 GJ (54,000,000,000 J)`；definitions applied，满物品 `HeatValue` 与能量枢纽缓存均为 54,000,000,000 J；没有插件 warning/error。
+- 游戏已留在主菜单供用户继续加载旧存档复测。注意 54 GJ 是原版 0.54 GJ 的 100 倍；已有蓄电器保留当前电量，水波相对新上限会显得接近空（33.8 MJ 约 0.06%，161 MJ 约 0.30%），这是容量调高不补能的预期表现，不是未生效。
+
 ## 5. 已知未验证 / 后续
 
 - 阶段 3 的 `BasePowerMW` 尚未应用；本阶段仍保持能量枢纽原版权宜值 54 MW。

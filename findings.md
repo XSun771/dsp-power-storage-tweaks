@@ -67,3 +67,8 @@ Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
 - Synthetic New test confirmed Harmony postfix runs for new components with config 10/20/0.25: accumulator charge=166666/discharge=333333/max=250000000/cur=0; full-item path after curEnergy=HeatValue has cur=max=250000000; exchanger maxPoolEnergy=250000000, curr=0, energyPerTick=900000 unchanged; emptyId=2206/fullId=2207.
 - Real-save import test confirmed 6 PowerSystem imports with 992 accumulators and 18 energy exchangers; all 992 accumulator curEnergy and all 18 exchanger currPoolEnergy were clamped to 250M (config 0.25 GJ). Logged sample fields match configured values and energyPerTick stayed 900000.
 - Automated full save load after import hit a NullReferenceException at `DysonSphereSegmentRenderer.Init` (game renderer), not from PowerStorageTweaks. Full gameplay/tick-level tests remain unverified; see `docs/phase-2-report.md`.
+
+## 2026-12-26 — user retest no effect: actual cause was missing plugin
+
+- User live config had 150 MW / 225 MW / 54 GJ; live log had no PowerStorageTweaks lines and `BepInEx\plugins\PowerStorageTweaks` was absent. Changing the cfg without the DLL installed cannot change behavior.
+- Installed the 0.2.0 candidate DLL, closed the game normally and restarted; log now shows module load, effective settings (150 MW = 2,500,000 J/tick; 225 MW = 3,750,000 J/tick; 54 GJ = 54,000,000,000 J) and definitions applied (HeatValue/buffer = 54,000,000,000 J). Game left running at main menu for the user to load the save and retest.
