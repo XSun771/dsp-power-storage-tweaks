@@ -35,3 +35,16 @@ Detailed write-up: `docs/phase-1-interim-findings.md`.
 - Finding 2: user accepts full accumulator item `HeatValue` = new configured capacity; all existing full items are reconfigured to the new full capacity.
 - Finding 3: user chose **not to split Energy Exchanger charge/discharge**. One shared `[EnergyExchanger] MaxPowerMW` (per device) applies to both directions and is an actual-power hard cap, including proliferator/tech bonuses.
 - Requirements updated to v0.3. Config now has four fields.
+
+## 2026-12-26 — follow-up: Energy Exchanger power and proliferator (user questioned)
+
+Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
+
+- `PowerExchangerComponent.energyPerTick` is real and used by PowerSystem every tick. `InputCaps`/`OutputCaps` and `InputUpdate`/`OutputUpdate` all use `CalculateActualEnergyPerTick`; it is loaded from `PrefabDesc.exchangeEnergyPerTick` in `NewExchangerComponent`/`Import`. Energy Exchanger charges/discharges its own `currPoolEnergy` and swaps one empty<->full accumulator item when the pool reaches `maxPoolEnergy`.
+- Energy Exchanger does NOT read `PowerAccumulatorComponent.inputEnergyPerTick` / `outputEnergyPerTick`; those are only used in the standalone `accPool` branch of `PowerSystem.Update`. Changing accumulator config to 100 MW does not change exchanger speed.
+- Standalone accumulators: `PowerAccumulatorComponent` has no inc/proliferator field, and the standalone power loop never calls `Cargo.accTableMilli`. A configured 100 MW building remains 100 MW.
+- Energy Exchanger: `CalculateActualEnergyPerTick(isOutput=false)` takes an inc level from empty accumulator items via `split_inc`; output uses `poolInc`. Formula: `energyPerTick + (long)((double)energyPerTick * Cargo.accTableMilli[num] + 0.1)`. This is a live computation. `Cargo.accTableMilli = {0, .25, .5, .75, 1.0, ... 2.5}`; Mk.I/II/III inc levels 1/2/4 => +25%/+50%/+100%. Base 54 MW + Mk.III => 108 MW.
+- The live bonus is applied to the Energy Exchanger's own base, not to the accumulator's configured 100 MW.
+- Conflict: a single `MaxPowerMW` that both sets the base and is an actual hard cap cannot preserve unmodified vanilla 54→108 behavior. Options: A base semantics (recommended; default 54; actual can be 2× with Mk.III), B two keys base + actual cap (defaults 54/108), C cap only at 108 with base fixed 54 (cannot raise base). Awaiting user choice.
+- New capacity coupling: `PrefabDesc` sets `maxExcEnergy = LDB.items.Select(fullId).HeatValue` (full accumulator item), and exchanger components get `maxPoolEnergy = desc.maxExcEnergy`. If accumulator capacity/full HeatValue changes, exchanger buffer must follow automatically or one cycle creates/destroys energy. Awaiting user confirmation.
+- User interrupted a Steam runtime-probe attempt; temporary plugin folders were removed from the game, no config generated, no game/Steam process running. Runtime values still not verified locally.

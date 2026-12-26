@@ -31,3 +31,17 @@
 - Full accumulator item HeatValue follows new capacity; accepted.
 - Energy Exchanger uses one shared `MaxPowerMW` with an actual-power hard cap including proliferator/tech bonuses.
 - Requirements updated to v0.3; Git docs commit to follow.
+
+### 2026-12-26 — phase 1 config skeleton (in progress)
+
+- Implemented `src/ConfigRules.cs` (pure parser, decimal MW/GJ validation, vanilla fallback, MW->J/tick and GJ->J conversions floored) plus `src/ModConfig.cs` / `src/Plugin.cs` BepInEx binding and logging; `build.ps1` uses Roslyn csc 9.0 and net48 refs.
+- Config defaults: Accumulator 1.5 / 2.25 / 0.54; EnergyExchanger 54 (v0.3 semantics pending follow-up).
+- `tests/run-tests.ps1`: 144 assertions passed, 0 failed. Build produced `bin\PowerStorageTweaks.dll` (16,896 bytes). No gameplay patches exist; phase 1 only.
+- A Steam runtime probe was interrupted by the user; leftover test plugin folders were removed; no config file was generated and Steam/game are not running. Runtime verification still pending.
+
+### 2026-12-26 — follow-up investigation after user questioned Energy Exchanger power
+
+- Confirmed `energyPerTick` is actually used; see `docs/phase-1-followup-energy-exchanger.md`.
+- Standalone accumulator has no live proliferator multiplier; Energy Exchanger has a live multiplier from accumulator item inc level applied to its own `energyPerTick`.
+- Hard-cap semantics now conflict with default vanilla behavior; awaiting user choice of base vs hard-cap options.
+- New: `maxPoolEnergy`/`maxExcEnergy` equals full accumulator item HeatValue; capacity change must link exchanger buffer. Awaiting confirmation.
