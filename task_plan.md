@@ -74,7 +74,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 - [x] Restore user config (150 / 225 / 5.4 / 54) and remove test driver; leave 0.3.0 plugin installed; no save loaded/modified by phase 3 synthetic test.
 - [x] Write `docs/phase-3-report.md`.
 - [ ] Real-save/load full-game confirmation of BasePowerMW (phase 3 synthetic test only; user to confirm; phase 4 can cover regression).
-- [ ] Commit/tag phase 3 candidate and wait for user confirmation.
+- [x] Commit/tag phase 3 candidate and wait for user confirmation.
 
 ## Errors / lessons
 
