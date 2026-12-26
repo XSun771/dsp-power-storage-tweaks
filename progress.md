@@ -24,3 +24,10 @@
 - Built temporary `PowerStorageResearchProbe.dll` (outside repo) and placed in `BepInEx\plugins\PowerStorageResearchProbe`.
 - Direct `DSPGAME.exe` launch reached BepInEx plugin load (10 plugins, probe loaded) but exited at ~30s with `SteamAPI_Init() failed` because Steam was not running. No PROBE data.
 - Removed probe plugin folder; no game files/saves were changed. Need to retry via Steam after user resolves unit/default decision.
+
+#### User decisions after interim findings
+
+- Decimal MW/GJ allowed (Option A); defaults 1.5, 2.25, 0.54, 54.
+- Full accumulator item HeatValue follows new capacity; accepted.
+- Energy Exchanger uses one shared `MaxPowerMW` with an actual-power hard cap including proliferator/tech bonuses.
+- Requirements updated to v0.3; Git docs commit to follow.

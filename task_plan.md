@@ -4,7 +4,7 @@
 
 Build the Dyson Sphere Program BepInEx mod **PowerStorageTweaks**:
 global startup config for per-device accumulator charge/discharge power and stored-energy capacity,
-plus energy exchanger charge/discharge power. No in-game UI. Integer-only values in MW/GJ, range `(0, 1000000]`.
+plus energy exchanger shared charge/discharge max power. No in-game UI. Decimal values in MW/GJ, range `(0, 1000000]`.
 
 ## Control rules
 
@@ -31,7 +31,7 @@ plus energy exchanger charge/discharge power. No in-game UI. Integer-only values
 - [x] Inspect existing DSP mod scaffolds/build setup and the installed game assembly/reference.
 - [x] Locate accumulator, accumulator(full), energy exchanger types and fields/methods; record vanilla values where possible.
 - [ ] Determine whether capacity changes can be applied safely, especially full→charging transitions.
-- **BLOCKED**: integer-only MW/GJ cannot represent the vanilla accumulator values (1.50 MW, 2.25 MW, 0.54 GJ). Need user choose a units/default strategy. See `docs/phase-1-interim-findings.md`.
+- **RESOLVED**: user chose decimal MW/GJ with vanilla defaults (`1.5`, `2.25`, `0.54`, `54`); full accumulator item HeatValue follows new capacity; energy exchanger uses one shared `MaxPowerMW` hard cap. See requirements v0.3.
 - [ ] Implement minimal BepInEx plugin: config path/sections/keys, integer validation, fallback to vanilla, BepInEx logging.
 - [ ] Build the plugin and run static/unit checks available without full gameplay.
 - [ ] Attempt a minimal in-game/log validation if safe and feasible; record exactly what was and was not validated.
@@ -43,11 +43,13 @@ plus energy exchanger charge/discharge power. No in-game UI. Integer-only values
 - Mod name: `PowerStorageTweaks`; repo `dsp-power-storage-tweaks`.
 - Config: `BepInEx\config\PowerStorageTweaks.cfg`.
 - Sections/keys: `[Accumulator]` `MaxChargePowerMW`, `MaxDischargePowerMW`, `MaxStoredEnergyGJ`; `[EnergyExchanger]` `MaxChargePowerMW`, `MaxDischargePowerMW`.
-- Values: integers only, `(0, 1000000]`; decimals/0/negative/out-of-range/invalid text are invalid.
+- Values: finite decimals allowed, `(0, 1000000]`; 0/negative/out-of-range/invalid text are invalid. Defaults: `1.5`, `2.25`, `0.54`, `54`.
 - Invalid field: fall back to vanilla for that field only; log warning; other fields still apply.
 - Scope: global, all saves/planets, existing + new, both accumulator states.
 - Capacity raised: no free energy, full accumulator becomes not-full and resumes charging via the game's state machine.
 - Capacity lowered: clamp current energy to new maximum.
+- Full accumulator item: HeatValue also equals configured capacity (accepted by user; existing full items are redefined to new full capacity).
+- Energy exchanger: one shared `[EnergyExchanger] MaxPowerMW` for both directions; configured MW is a hard cap including proliferator/tech bonuses.
 
 ## Errors / lessons
 

@@ -28,3 +28,10 @@ Detailed write-up: `docs/phase-1-interim-findings.md`.
 - Accumulator building: one `PowerAccumulatorComponent`; full state is `curEnergy == maxEnergy`, not a separate building entity. Full item HeatValue is global; CreateEntity reads it on placement; DoDismantleObject compares full item HeatValue to current maxEnergy. Adjusting capacity must account for the full item HeatValue or pickup/place can lose energy.
 - Energy exchanger: only one `energyPerTick` base for both directions; `CalculateActualEnergyPerTick(isOutput)` applies proliferator/tech bonus (`Cargo.accTableMilli`) up to 108 MW. Separate charge/discharge config needs direction-based patching/capping. Need user decision whether configured max is a hard cap including bonuses.
 - Runtime probe: probe plugin built and loaded by BepInEx (10 plugins), but direct DSPGAME.exe launch exited with SteamAPI_Init failed because Steam was not running. Probe folder removed. Try via Steam after decision.
+
+## 2026-12-26 — user decisions after interim findings
+
+- Finding 1: user chose **Option A: keep MW/GJ and allow decimals**. Defaults `1.5`, `2.25`, `0.54`, `54`; valid range `(0, 1000000]`.
+- Finding 2: user accepts full accumulator item `HeatValue` = new configured capacity; all existing full items are reconfigured to the new full capacity.
+- Finding 3: user chose **not to split Energy Exchanger charge/discharge**. One shared `[EnergyExchanger] MaxPowerMW` (per device) applies to both directions and is an actual-power hard cap, including proliferator/tech bonuses.
+- Requirements updated to v0.3. Config now has four fields.
