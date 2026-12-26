@@ -4,9 +4,9 @@ using BepInEx.Logging;
 namespace PowerStorageTweaks
 {
     /// <summary>
-    /// Phase 2 runtime: apply the configured accumulator values, clamp stored
-    /// energy, and keep the full accumulator item and Energy Exchanger buffer
-    /// in sync with the configured capacity.
+    /// Runtime for phase 2/3: apply configured accumulator values and the
+    /// Energy Exchanger base power, clamp stored energy, and keep the full
+    /// accumulator item and Energy Exchanger buffer in sync with capacity.
     /// </summary>
     public static class AccumulatorRuntime
     {
@@ -56,6 +56,7 @@ namespace PowerStorageTweaks
                 long chargeJ = _settings.AccumulatorMaxChargePower.InternalValue;
                 long dischargeJ = _settings.AccumulatorMaxDischargePower.InternalValue;
                 long capacityJ = _settings.AccumulatorMaxStoredEnergy.InternalValue;
+                long exchangerBaseJ = _settings.EnergyExchangerBasePower.InternalValue;
 
                 ApplyAccumulatorPrefab(emptyAccumulator.prefabDesc, chargeJ, dischargeJ, capacityJ);
                 ApplyAccumulatorPrefab(fullAccumulator.prefabDesc, chargeJ, dischargeJ, capacityJ);
@@ -69,6 +70,7 @@ namespace PowerStorageTweaks
                     if (desc != null && desc.isPowerExchanger)
                     {
                         desc.maxExcEnergy = capacityJ;
+                        desc.exchangeEnergyPerTick = exchangerBaseJ;
                         updatedExchangers++;
                     }
                 }
@@ -77,11 +79,12 @@ namespace PowerStorageTweaks
                 if (_log != null)
                 {
                     _log.LogInfo(
-                        "Accumulator definitions applied: charge=" + _settings.AccumulatorMaxChargePower.EffectiveValue
+                        "PowerStorage definitions applied: accumulator charge=" + _settings.AccumulatorMaxChargePower.EffectiveValue
                         + " MW, discharge=" + _settings.AccumulatorMaxDischargePower.EffectiveValue
                         + " MW, capacity=" + _settings.AccumulatorMaxStoredEnergy.EffectiveValue
-                        + " GJ; full accumulator HeatValue=" + capacityJ
-                        + " J; Energy Exchanger buffer=" + capacityJ + " J");
+                        + " GJ; EnergyExchanger BasePower=" + _settings.EnergyExchangerBasePower.EffectiveValue
+                        + " MW (" + exchangerBaseJ + " J/tick); full accumulator HeatValue="
+                        + capacityJ + " J; Energy Exchanger buffer=" + capacityJ + " J");
                 }
             }
             catch (Exception ex)
@@ -122,17 +125,18 @@ namespace PowerStorageTweaks
             try
             {
                 EnsureDefinitions();
-                if (ApplyExchangerBuffer(powerSystem, index) && _log != null)
+                if (ApplyExchanger(powerSystem, index) && _log != null)
                 {
                     PowerExchangerComponent component = powerSystem.excPool[index];
                     _log.LogDebug(
-                        "New Energy Exchanger buffer configured: id=" + component.id + " entityId=" + component.entityId
-                        + " maxPoolEnergy=" + component.maxPoolEnergy + " J, currPoolEnergy=" + component.currPoolEnergy + " J");
+                        "New Energy Exchanger configured: id=" + component.id + " entityId=" + component.entityId
+                        + " maxPoolEnergy=" + component.maxPoolEnergy + " J, currPoolEnergy=" + component.currPoolEnergy
+                        + " J, energyPerTick=" + component.energyPerTick + " J/tick");
                 }
             }
             catch (Exception ex)
             {
-                if (_log != null) _log.LogError("New Energy Exchanger buffer configuration failed: " + ex);
+                if (_log != null) _log.LogError("New Energy Exchanger configuration failed: " + ex);
             }
         }
 
@@ -173,7 +177,7 @@ namespace PowerStorageTweaks
                         {
                             exchangerClamped++;
                         }
-                        if (ApplyExchangerBuffer(powerSystem, i)) exchangerCount++;
+                        if (ApplyExchanger(powerSystem, i)) exchangerCount++;
                     }
                 }
 
@@ -244,13 +248,16 @@ namespace PowerStorageTweaks
             return true;
         }
 
-        private static bool ApplyExchangerBuffer(PowerSystem powerSystem, int index)
+        private static bool ApplyExchanger(PowerSystem powerSystem, int index)
         {
             PowerExchangerComponent[] pool = powerSystem.excPool;
             if (pool == null || index <= 0 || index >= pool.Length) return false;
             PowerExchangerComponent component = pool[index];
             if (component.id == 0) return false;
 
+            // Base-value semantics: set energyPerTick only. Do not clamp
+            // CalculateActualEnergyPerTick; proliferator acceleration remains live.
+            component.energyPerTick = _settings.EnergyExchangerBasePower.InternalValue;
             component.maxPoolEnergy = _settings.AccumulatorMaxStoredEnergy.InternalValue;
             if (component.currPoolEnergy > component.maxPoolEnergy)
             {
