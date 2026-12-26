@@ -1,0 +1,14 @@
+# .NET build outputs and IDE working files
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.DotSettings.user
+TestResults/
+artifacts/
+
+# Local logs and temporary files
+*.log
+*.bak
+*.tmp
