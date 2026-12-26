@@ -3,6 +3,7 @@ using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using HarmonyLib;
 using UnityEngine;
 
 namespace PowerStorageTweaks
@@ -14,6 +15,8 @@ namespace PowerStorageTweaks
         internal static ModConfig ModSettings;
 
         public static ResolvedSettings Settings { get; private set; }
+
+        private Harmony _harmony;
 
         private void Awake()
         {
@@ -46,6 +49,31 @@ namespace PowerStorageTweaks
                 Logger.LogError("PowerStorageTweaks config initialization failed; using vanilla values: " + ex);
                 Settings = ConfigRules.VanillaSettings();
                 LogResolvedSettings();
+            }
+
+            try
+            {
+                AccumulatorRuntime.Configure(Settings, Logger);
+                _harmony = Harmony.CreateAndPatchAll(typeof(Plugin).Assembly, ModInfo.GUID + ".accumulator");
+                Logger.LogInfo("PowerStorageTweaks accumulator runtime patches applied.");
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError("PowerStorageTweaks accumulator patch setup failed: " + ex);
+            }
+        }
+
+        private void Update()
+        {
+            AccumulatorRuntime.EnsureDefinitions();
+        }
+
+        private void OnDestroy()
+        {
+            if (_harmony != null)
+            {
+                _harmony.UnpatchSelf();
+                _harmony = null;
             }
         }
 

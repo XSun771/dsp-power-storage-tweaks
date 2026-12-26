@@ -34,6 +34,7 @@ $refs = @(
     (Join-Path $GameDir "DSPGAME_Data\Managed\netstandard.dll"),
     (Join-Path $GameDir "DSPGAME_Data\Managed\UnityEngine.dll"),
     (Join-Path $GameDir "BepInEx\core\BepInEx.dll"),
+    (Join-Path $GameDir "BepInEx\core\0Harmony.dll"),
     (Join-Path $GameDir "DSPGAME_Data\Managed\Assembly-CSharp.dll"),
     (Join-Path $GameDir "DSPGAME_Data\Managed\UnityEngine.CoreModule.dll")
 )
