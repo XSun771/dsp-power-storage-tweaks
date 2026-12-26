@@ -104,3 +104,14 @@
   - simulated stale import values (900000/540000000) then `OnPowerSystemImported`: baseJ=1,666,666, maxPoolJ=5.4e9, currPool=0.
   - PSTDRIVER3 TESTS DONE. Plugin 0.3.0 installed; driver removed; user config restored exactly (150/225/5.4/54); Steam/game closed; no save loaded/modified in phase 3 synthetic test.
 - Wrote `docs/phase-3-report.md`; awaiting user confirmation of phase 3; phase 4 not started.
+
+### 2026-12-26 — phase 4 hardening and release candidate
+
+- User confirmed “阶段3验收完毕，请继续阶段4”; merged stage 3 into `main` (`c9bf936`) and created branch `stage/4-release`.
+- Final release candidate version **1.0.0**; expanded parser tests 146 → **172 pass** (large real-style values, min resolution, just-below-min, all-invalid fallback).
+- Final build `bin\PowerStorageTweaks.dll`: 26,624 bytes, SHA-256 `62AAABB85A05573A770456ABF18E01E7B17FD5F327ABF4352DBDC1D139CD8B10`, ProductVersion 1.0.0.
+- Reviewed user's successful 0.3.0 session logs with config 150/225/5.4/540: 10 plugins loaded; 6 PowerSystem imports covering 992 accumulators (25 clamped; one preserved at 3,174,344,239 J) and 18 Energy Exchangers (1 buffer clamped; all energyPerTick=9,000,000 J/tick); new EEx (`maxPoolEnergy=5.4e9`, `energyPerTick=9e6`) and new accumulator (`charge=2.5e6`, discharge=3.75e6, max=5.4e9, cur=0) configured; no PowerStorageTweaks warnings/errors, Player.log no Exception/ERROR.
+- Installed final 1.0.0 and started game with current config 150/225/10.8/540: log confirms effective settings and definitions (stored 10.8e9 J, BasePower 9,000,000 J/tick, full HeatValue/buffer 10.8e9 J), zero plugin warnings/errors. Game remains at the main menu.
+- Updated repo README, added LICENSE/ACKNOWLEDGEMENTS/CHANGELOG, wrote `docs/phase-4-report.md`.
+- Prepared release assets outside repo under `dsp-release-assets\power-storage-tweaks`: manifest, icon.png (256×256), README/CHANGELOG, PUBLISHING.md, build.ps1, promo/thumbnail.png (1280×720), packages/PowerStorageTweaks-1.0.0.zip (31,023 bytes, SHA-256 2959B8AD873BE03C3217CE5B3CBFDBCE2A13CDA67A2DDC55F7A4D42EFB0149D2). Package DLL hash equals bin. No release upload performed.
+- Awaiting final user confirmation; stage 4 branch not yet merged to main; candidate tag to be added after commit.

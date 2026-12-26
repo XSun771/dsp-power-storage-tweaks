@@ -21,8 +21,8 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 | Requirements | Requirements Q&A + written spec + user confirmation | v0.5 confirmed (2026-12-26) |
 | Phase 1 | Technical validation + config skeleton | complete — user approved 2026-12-26; merged to main |
 | Phase 2 | Accumulator charge/discharge/capacity implementation | complete — user confirmed in-game retest 2026-12-26; merged to main (`4e65220`) |
-| Phase 3 | Energy Exchanger base-power implementation | implementation candidate complete; awaiting user confirmation |
-| Phase 4 | Hardening, compatibility, docs, release prep | pending |
+| Phase 3 | Energy Exchanger base-power implementation | complete — user confirmed 2026-12-26; merged to main (`c9bf936`) |
+| Phase 4 | Hardening, compatibility, docs, release prep | release candidate complete; awaiting final user confirmation |
 
 ## Phase 1 — approved scope and checklist
 
@@ -73,8 +73,23 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 - [x] Synthetic main-menu test with temporary `BasePowerMW=100`: prefab and new component baseJ=1,666,666; no-proliferator actual = 1,666,666 both directions; Mk.III (`inc=4`) actual = 3,333,332 both directions (not hard-capped); simulated stale import application → baseJ=1,666,666, buffer=5,400,000,000.
 - [x] Restore user config (150 / 225 / 5.4 / 54) and remove test driver; leave 0.3.0 plugin installed; no save loaded/modified by phase 3 synthetic test.
 - [x] Write `docs/phase-3-report.md`.
-- [ ] Real-save/load full-game confirmation of BasePowerMW (phase 3 synthetic test only; user to confirm; phase 4 can cover regression).
+- [x] Real-save/load full-game confirmation of BasePowerMW. User confirmed phase 3 in real gameplay; their successful 0.3.0 session log (2026-12-26 16:25) shows 992 accumulators / 18 Energy Exchangers imported with `energyPerTick=9,000,000` (BasePowerMW=540), a new Energy Exchanger with `energyPerTick=9,000,000`, and no PowerStorageTweaks warning/error.
 - [x] Commit/tag phase 3 candidate and wait for user confirmation.
+
+## Phase 4 — release hardening checklist (candidate)
+
+- [x] User confirmed phase 3 passed and authorized phase 4; merged stage 3 to `main` (`c9bf936`); created branch `stage/4-release`.
+- [x] Bumped version to 1.0.0 (ModInfo + AssemblyInfo); rebuilt and verified ProductVersion.
+- [x] Expanded parser/boundary tests from 146 to 172 assertions (large values, min representable power/capacity, just-below-min, all-invalid fallback); all pass.
+- [x] Reviewed runtime path/performance/logging: no per-tick patches, postfixes only on new/import, Update early-returns after definitions; exception handling retained.
+- [x] Reviewed the user's successful 0.3.0 real-session logs: 10 plugins, 6 PowerSystem imports, 992 accumulators (25 clamped, one preserved at 3,174,344,239 J), 18 Energy Exchangers (1 buffer clamped, energyPerTick=9,000,000 J/tick), new EEx/new accumulator configured; no PowerStorageTweaks warning/error; Player.log no Exception/ERROR.
+- [x] Installed final 1.0.0 build and ran main-menu smoke test with current user config (150 / 225 / 10.8 / 540): effective settings and definitions logged, zero plugin warnings/errors. Game left running at main menu.
+- [x] Expanded README into full user guide (install, config, semantics, precision, troubleshooting, verified environment, build/test, license).
+- [x] Added LICENSE (MIT), ACKNOWLEDGEMENTS.md, CHANGELOG.md.
+- [x] Wrote `docs/phase-4-report.md` with acceptance notes and known residual verification gaps.
+- [x] Created release assets outside repo: `dsp-release-assets/power-storage-tweaks/thunderstore/*`, `promo/thumbnail.png`, `packages/PowerStorageTweaks-1.0.0.zip`; built and verified package/hash.
+- [x] Copied repo README/CHANGELOG to release assets and updated release-assets root README.
+- [ ] Final user confirmation; then merge stage 4 to main and create final v1.0.0 tag. No release upload performed.
 
 ## Errors / lessons
 
@@ -86,7 +101,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 
 ## Phase gate notes
 
-- Phase 2 complete after user in-game confirmation; phase 3 implementation candidate complete.
-- **Do not start phase 4 before user confirms phase 3.**
-- Phase 3 validation is synthetic main-menu + simulated import application; full save-load/gameplay confirmation is still pending. Tell the user clearly.
+- Phases 1–3 are complete after user confirmation. Phase 4 release candidate is complete and awaits final user confirmation.
+- Phase 4 has not been merged to `main` and `v1.0.0` is not a final tag yet; `phase-4-candidate` is the candidate tag.
+- Final confirmation is required before marking v1.0.0 final or publishing; release assets are prepared but not uploaded.
 - If full→charging state transition cannot be done safely during implementation, pause and report options instead of forcing a workaround.

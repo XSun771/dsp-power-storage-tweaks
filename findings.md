@@ -79,3 +79,11 @@ Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
 - Phase 3 sets every `PowerExchangerComponent.energyPerTick` and prefab `exchangeEnergyPerTick` from `BasePowerMW`; retains live `CalculateActualEnergyPerTick` (proliferator acceleration) with no hard cap.
 - Synthetic main-menu test at BasePowerMW=100: baseJ=1,666,666, no-proliferator both directions 1,666,666, Mk.III inc=4 both directions 3,333,332; stale values imported into same method become new base; maxPool follows capacity 5.4 GJ (5.4e9 J). See docs/phase-3-report.md.
 - User config `150/225/5.4/54` restored after tests; plugin 0.3.0 installed; game/Steam closed; no save touched by phase3 test.
+
+## 2026-12-26 — phase 4 hardening and release
+
+- User confirmed phase 3; successful 0.3.0 user session log with current settings shows 10 plugins, 6 PowerSystem imports (992 accumulators, 18 Energy Exchangers), 25 accumulator clamps, 1 EEx buffer clamp, all EEx energyPerTick=9,000,000 (BasePowerMW 540), one preserved accumulator 3,174,344,239 J, new EEx and new accumulator; no PowerStorageTweaks warning/error.
+- Final candidate 1.0.0: 172 parser assertions pass; final build hash 62AAABB85A05573A770456ABF18E01E7B17FD5F327ABF4352DBDC1D139CD8B10.
+- Final 1.0.0 main-menu smoke with config 150/225/10.8/540 shows definitions applied and zero plugin warnings/errors.
+- Release assets prepared outside repo: package PowerStorageTweaks-1.0.0.zip hash 2959B8AD873BE03C3217CE5B3CBFDBCE2A13CDA67A2DDC55F7A4D42EFB0149D2; icon/thumbnail generated; not uploaded.
+- Residual known unverified areas (not new defects): full state dismantle/pickup/re-place, long-duration extreme-capacity behavior, very broad mod compatibility. Core paths user-confirmed.
