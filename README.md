@@ -19,10 +19,11 @@ BasePowerMW = 54
 ```
 
 - 允许小数，有效范围 `(0, 1000000]`。
+- 换算向下取整到游戏内部整数 J/tick 或 J；换算后不足 1 J/tick（`0.00006 MW`）或 1 J 的极小正数按无效值回退并警告。功率类字段的配置注释包含参考换算 `1 J/tick = 0.00006 MW`。
 - 无效字段按字段回退原版并写 BepInEx 警告，其他字段继续生效。
 - `EnergyExchanger.BasePowerMW` 是充放电共用的基础交换功率；喷涂增产剂后的实际功率仍由游戏按原版公式现场计算（Mk.III 可到基础值的 2 倍）。
 - 能量枢纽内部缓存上限自动跟随蓄电器最大蓄电量配置（阶段 2/3 实现）。
-- 完整需求：`docs/requirements.md` v0.4。
+- 完整需求：`docs/requirements.md` v0.5。
 
 ## 构建与测试
 
@@ -38,5 +39,5 @@ BasePowerMW = 54
 ## 文档
 
 - `docs/phase-1-technical-report.md`：阶段 1 技术报告与运行时验证结果。
-- `docs/requirements.md`：当前需求基线（v0.4，用户确认）。
+- `docs/requirements.md`：当前需求基线（v0.5，用户确认）。
 - `docs/phase-1-interim-findings.md`、`docs/phase-1-followup-energy-exchanger.md`：阶段 1 决策过程记录。

@@ -57,5 +57,5 @@ Detailed report: `docs/phase-1-followup-energy-exchanger.md`.
   - Item 2207 蓄电器（满）: HeatValue 540,000,000 J, same accumulator prefab values.
   - Item 2209 能量枢纽: exchangeEnergyPerTick 900,000 (54 MW), maxExcEnergy 540,000,000 J (same as full item HeatValue).
 - Actual Steam launch with final plugin generated `BepInEx\config\PowerStorageTweaks.cfg`; default log read all four effective settings. Invalid-field runtime test: abc invalid -> warning + fallback 2.25 MW/37,500 J/tick while 2.5 valid decimal and 1e2 valid numeric took effect. Default smoke test with 9 existing mods had zero warning/error lines.
-- Rounding implementation: power J/tick = floor(MW*1,000,000/60); stored J = floor(GJ*1,000,000,000). Tiny positive values mapping below 1 J/tick (0.00006 MW = 60 W) or 1 J are treated as invalid/fallback; pending user confirmation.
+- Rounding implementation: power J/tick = floor(MW*1,000,000/60); stored J = floor(GJ*1,000,000,000). Tiny positive values mapping below 1 J/tick (0.00006 MW = 60 W) or 1 J are treated as invalid/fallback; user confirmed (v0.5) and requires the `1 J/tick = 0.00006 MW` reference as a generated config comment. Added bilingual comment references to all power descriptions (and analogous `1 J = 0.000000001 GJ` for capacity).
 - Phase 1 report: `docs/phase-1-technical-report.md`.

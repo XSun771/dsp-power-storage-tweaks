@@ -10,7 +10,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 
 - Work in the user-approved phases below. **Do not start the next phase until the user confirms the current phase summary.**
 - Every phase gets commits, a concise summary, and a review gate.
-- Requirements are in `docs/requirements.md` (user-confirmed v0.4; energy exchanger base-power semantics).
+- Requirements are in `docs/requirements.md` (user-confirmed v0.5; energy exchanger base-power semantics + precision rules).
 - Source repo: `C:\Users\77140\.dsh\cyberpunk2077\dsp-power-storage-tweaks`.
 - Release zips / Thunderstore assets stay outside the source repo.
 
@@ -18,7 +18,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| Requirements | Requirements Q&A + written spec + user confirmation | v0.4 confirmed (2026-12-26) |
+| Requirements | Requirements Q&A + written spec + user confirmation | v0.5 confirmed (2026-12-26) |
 | Phase 1 | Technical validation + config skeleton | candidate complete; awaiting user confirmation |
 | Phase 2 | Accumulator charge/discharge/capacity implementation | pending |
 | Phase 3 | Energy Exchanger charge/discharge implementation | pending |
@@ -54,7 +54,7 @@ plus energy exchanger shared base exchange power. No in-game UI. Decimal values 
 ## Pre-next-phase confirmations
 
 - User review of phase 1 report and gate: stage 2 must not start before confirmation.
-- Tiny-value precision boundary: values converting to below 1 J/tick (0.00006 MW = 60 W) or 1 J are currently invalid/fallback; recorded as pending confirmation in the report. All other approved requirements remain fixed.
+- Precision rules confirmed (v0.5): floor to integer J/tick or J; values converting to below 1 J/tick (0.00006 MW = 60 W) or 1 J are invalid/fallback; config comments include the `1 J/tick = 0.00006 MW` reference. Stage 1 gate approval still pending.
 
 ## Errors / lessons
 

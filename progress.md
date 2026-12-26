@@ -49,7 +49,7 @@
 ### 2026-12-26 — v0.4 decisions and phase 1 runtime verification
 
 - User confirmed Energy Exchanger Option A (base-value semantics), renamed key to `BasePowerMW` default 54, and accepted automatic Energy Exchanger buffer coupling to accumulator capacity. Requirements updated to v0.4.
-- Renamed code constants/property/log from `MaxPowerMW` to `BasePowerMW`; final unit tests **146 pass, 0 failed**; final build `bin\PowerStorageTweaks.dll` 16,896 bytes, SHA-256 `0965635969ED6B1B3AC376D60F6A7B18820882E74CBD186EA1E215D0567D0883`.
+- Renamed code constants/property/log from `MaxPowerMW` to `BasePowerMW`; unit tests **146 pass, 0 failed**.
 - Steam runtime prefab probe (game 0.10.35, BepInEx 5.4.23.3) after waiting for `prefabDesc` to load:
   - id 2206 蓄电器: heat 0; inputJ=25000; outputJ=37500; maxAcuJ=540000000.
   - id 2207 蓄电器（满）: heat=540000000; inputJ=25000; outputJ=37500; maxAcuJ=540000000.
@@ -59,3 +59,11 @@
 - Final smoke test: game + 9 existing mods (10 plugins incl. PowerStorageTweaks) loaded to main menu with zero warning/error lines; no changes to other mods. Test plugin folders removed afterwards; Steam and game shut down. Default generated config remains in game config folder. Save files not edited.
 - Final report written: `docs/phase-1-technical-report.md`.
 - Outstanding: user confirmation of phase 1 and of the tiny-value precision boundary (values mapping below 1 J/tick or 1 J are treated as invalid/fallback). Phase 2 not started.
+
+### 2026-12-26 — v0.5 precision confirmation and config comments
+
+- User accepted floor conversion to integer J/tick or J and the rule that positive values below 1 J/tick or 1 J are invalid/fallback; requires `1 J/tick = 0.00006 MW` as a comment in the generated config.
+- Added bilingual granularity references to all three power field descriptions (`1 J/tick = 0.00006 MW`) and a capacity analog (`1 J = 0.000000001 GJ`). Requirements updated to v0.5.
+- Unit tests: 146 pass. Final build `bin\PowerStorageTweaks.dll`: 18,944 bytes, SHA-256 `FC6F8D699A6A3B84E95AC0B35F93DCE44E5D1B4C5BE19550281E4FF0630F7417`.
+- Runtime first-start test with plugin + Steam: game 0.10.35 loaded; regenerated config comments contain the conversion references for all power fields and the capacity field; effective settings defaults logged; no warning/error. Test plugin removed, Steam/game shut down; regenerated default config left in `BepInEx\config\PowerStorageTweaks.cfg`.
+- Stage 1 gate still pending explicit user approval; phase 2 not started.
